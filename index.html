@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-container, .dashboard-container {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        /* Add transition for smooth appearance */
+        .view-section {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: scale(0.95);
+            opacity: 0;
+            will-change: transform, opacity;
+            position: absolute; /* Add position absolute to prevent layout shifts */
+        }
+        .view-section.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white h-full flex items-center justify-center overflow-hidden">
+
+    <!-- Background Animation -->
+    <div class="absolute top-0 left-0 w-full h-full z-0 overflow-hidden">
+        <div class="absolute w-96 h-96 bg-blue-500 rounded-full -top-20 -left-20 animate-pulse mix-blend-screen opacity-30"></div>
+        <div class="absolute w-96 h-96 bg-purple-500 rounded-full -bottom-20 -right-20 animate-pulse mix-blend-screen opacity-30 delay-1000"></div>
+        <div class="absolute w-72 h-72 bg-teal-500 rounded-full bottom-32 left-32 animate-pulse mix-blend-screen opacity-30 delay-2000"></div>
+    </div>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="view-section w-full max-w-md p-8 space-y-6 z-10">
+        <div class="form-container bg-gray-800/50 border border-gray-700 rounded-2xl shadow-2xl p-8">
+            <h2 class="text-3xl font-bold text-center text-white">Welcome Back</h2>
+            <p class="text-center text-gray-400">Sign in to continue to your dashboard</p>
+            
+            <form id="loginForm" class="mt-8 space-y-6">
+                <div class="relative">
+                    <input id="login_username" name="username" type="text" required class="peer w-full bg-gray-900/50 border border-gray-600 rounded-lg py-3 px-4 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="Username">
+                    <label for="login_username" class="absolute left-4 -top-3.5 text-gray-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3.5 peer-focus:-top-3.5 peer-focus:text-blue-400 peer-focus:text-sm">Username</label>
+                </div>
+                <div class="relative">
+                    <input id="login_password" name="password" type="password" required class="peer w-full bg-gray-900/50 border border-gray-600 rounded-lg py-3 px-4 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="Password">
+                    <label for="login_password" class="absolute left-4 -top-3.5 text-gray-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3.5 peer-focus:-top-3.5 peer-focus:text-blue-400 peer-focus:text-sm">Password</label>
+                </div>
+                
+                <div id="loginErrorMessage" class="hidden text-red-400 text-sm text-center p-3 bg-red-900/50 rounded-lg"></div>
+
+                <div>
+                    <button type="submit" id="loginButton" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-blue-500 transition-transform transform hover:scale-105">
+                        <span class="button-text">Sign in</span>
+                        <svg class="hidden animate-spin -ml-1 mr-3 h-5 w-5 text-white button-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="text-center text-sm text-gray-400">
+                    No account? <a href="#" id="showSignUp" class="font-medium text-blue-400 hover:text-blue-300">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Sign Up Section -->
+    <div id="signupSection" class="view-section hidden w-full max-w-md p-8 space-y-6 z-10">
+        <div class="form-container bg-gray-800/50 border border-gray-700 rounded-2xl shadow-2xl p-8">
+            <h2 class="text-3xl font-bold text-center text-white">Create Account</h2>
+            <p class="text-center text-gray-400">Get started with your new dashboard</p>
+            
+            <form id="signupForm" class="mt-8 space-y-6">
+                <div class="relative">
+                    <input id="signup_fullName" name="fullName" type="text" required class="peer w-full bg-gray-900/50 border border-gray-600 rounded-lg py-3 px-4 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="Full Name">
+                    <label for="signup_fullName" class="absolute left-4 -top-3.5 text-gray-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3.5 peer-focus:-top-3.5 peer-focus:text-blue-400 peer-focus:text-sm">Full Name</label>
+                </div>
+                <div class="relative">
+                    <input id="signup_username" name="username" type="text" required class="peer w-full bg-gray-900/50 border border-gray-600 rounded-lg py-3 px-4 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="Username">
+                    <label for="signup_username" class="absolute left-4 -top-3.5 text-gray-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3.5 peer-focus:-top-3.5 peer-focus:text-blue-400 peer-focus:text-sm">Username</label>
+                </div>
+                <div class="relative">
+                    <input id="signup_password" name="password" type="password" required class="peer w-full bg-gray-900/50 border border-gray-600 rounded-lg py-3 px-4 text-white placeholder-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 transition" placeholder="Password">
+                    <label for="signup_password" class="absolute left-4 -top-3.5 text-gray-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3.5 peer-focus:-top-3.5 peer-focus:text-blue-400 peer-focus:text-sm">Password</label>
+                </div>
+
+                <div id="signupErrorMessage" class="hidden text-red-400 text-sm text-center p-3 bg-red-900/50 rounded-lg"></div>
+                <div id="signupSuccessMessage" class="hidden text-green-400 text-sm text-center p-3 bg-green-900/50 rounded-lg"></div>
+
+                <div>
+                    <button type="submit" id="signupButton" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-purple-500 transition-transform transform hover:scale-105">
+                        <span class="button-text">Sign up</span>
+                        <svg class="hidden animate-spin -ml-1 mr-3 h-5 w-5 text-white button-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+                 <p class="text-center text-sm text-gray-400">
+                    Already have an account? <a href="#" id="showLogin" class="font-medium text-blue-400 hover:text-blue-300">Sign in</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section (Initially Hidden) -->
+    <div id="dashboardSection" class="hidden w-full h-full">
+        <!-- ... existing dashboard HTML ... -->
+        <div class="flex h-full bg-gray-900">
+            <!-- Sidebar -->
+            <aside class="w-64 flex-shrink-0 bg-gray-800/80 border-r border-gray-700/50 p-6 hidden md:flex flex-col">
+                <div class="flex items-center space-x-3 mb-10">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full"></div>
+                    <span class="text-xl font-bold text-white">Dashboard</span>
+                </div>
+                <nav class="flex-grow space-y-2">
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-white bg-blue-600/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700/50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700/50 transition">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Team</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700/50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 0 2l-.15.08a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1 0-2l.15-.08a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+                <div class="mt-auto">
+                    <button id="logoutButton" class="w-full flex items-center justify-center space-x-3 px-4 py-2.5 rounded-lg text-red-400 hover:bg-red-900/50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+            
+            <main class="flex-1 p-6 lg:p-10 overflow-y-auto">
+                <header class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-white">Good Morning, <span id="userName">User</span></h1>
+                        <p class="text-gray-400">Here's what's happening today.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 rounded-full hover:bg-gray-700/50 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        </button>
+                        <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full"></div>
+                    </div>
+                </header>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="dashboard-container bg-gray-800/50 border border-gray-700 p-6 rounded-2xl">
+                        <h3 class="text-sm font-medium text-gray-400">Total Revenue</h3>
+                        <p class="text-3xl font-bold text-white mt-2">$45,231.89</p>
+                        <p class="text-sm text-green-400 mt-1">+20.1% from last month</p>
+                    </div>
+                    <div class="dashboard-container bg-gray-800/50 border border-gray-700 p-6 rounded-2xl">
+                        <h3 class="text-sm font-medium text-gray-400">Subscriptions</h3>
+                        <p class="text-3xl font-bold text-white mt-2">+2350</p>
+                        <p class="text-sm text-green-400 mt-1">+180.1% from last month</p>
+                    </div>
+                    <div class="dashboard-container bg-gray-800/50 border border-gray-700 p-6 rounded-2xl">
+                        <h3 class="text-sm font-medium text-gray-400">Sales</h3>
+                        <p class="text-3xl font-bold text-white mt-2">+12,234</p>
+                        <p class="text-sm text-green-400 mt-1">+19% from last month</p>
+                    </div>
+                    <div class="dashboard-container bg-gray-800/50 border border-gray-700 p-6 rounded-2xl">
+                        <h3 class="text-sm font-medium text-gray-400">Active Now</h3>
+                        <p class="text-3xl font-bold text-white mt-2">+573</p>
+                        <p class="text-sm text-gray-400 mt-1">+201 since last hour</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-container bg-gray-800/50 border border-gray-700 p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-white mb-4">Recent Sales</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="py-3 px-4 font-medium text-gray-300">Customer</th>
+                                    <th class="py-3 px-4 font-medium text-gray-300 hidden md:table-cell">Date</th>
+                                    <th class="py-3 px-4 font-medium text-gray-300 hidden sm:table-cell">Status</th>
+                                    <th class="py-3 px-4 font-medium text-gray-300 text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-700/50 hover:bg-gray-700/30">
+                                    <td class="py-4 px-4">Olivia Martin</td>
+                                    <td class="py-4 px-4 text-gray-400 hidden md:table-cell">Feb 20, 2024</td>
+                                    <td class="py-4 px-4 hidden sm:table-cell"><span class="px-2 py-1 text-xs font-medium rounded-full bg-green-900 text-green-300">Paid</span></td>
+                                    <td class="py-4 px-4 text-right font-medium">$1,999.00</td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50 hover:bg-gray-700/30">
+                                    <td class="py-4 px-4">Jackson Lee</td>
+                                    <td class="py-4 px-4 text-gray-400 hidden md:table-cell">Feb 15, 2024</td>
+                                    <td class="py-4 px-4 hidden sm:table-cell"><span class="px-2 py-1 text-xs font-medium rounded-full bg-blue-900 text-blue-300">Shipped</span></td>
+                                    <td class="py-4 px-4 text-right font-medium">$39.00</td>
+                                </tr>
+                                <tr class="border-b border-gray-700/50 hover:bg-gray-700/30">
+                                    <td class="py-4 px-4">Isabella Nguyen</td>
+                                    <td class="py-4 px-4 text-gray-400 hidden md:table-cell">Feb 10, 2024</td>
+                                    <td class="py-4 px-4 hidden sm:table-cell"><span class="px-2 py-1 text-xs font-medium rounded-full bg-yellow-900 text-yellow-300">Pending</span></td>
+                                    <td class="py-4 px-4 text-right font-medium">$299.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">William Kim</td>
+                                    <td class="py-4 px-4 text-gray-400 hidden md:table-cell">Feb 05, 2024</td>
+                                    <td class="py-4 px-4 hidden sm:table-cell"><span class="px-2 py-1 text-xs font-medium rounded-full bg-green-900 text-green-300">Paid</span></td>
+                                    <td class="py-4 px-4 text-right font-medium">$99.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sections
+            const loginSection = document.getElementById('loginSection');
+            const signupSection = document.getElementById('signupSection');
+            const dashboardSection = document.getElementById('dashboardSection');
+
+            // Forms
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            // Buttons and Links
+            const logoutButton = document.getElementById('logoutButton');
+            const showSignUpLink = document.getElementById('showSignUp');
+            const showLoginLink = document.getElementById('showLogin');
+            
+            // User Info
+            const userNameSpan = document.getElementById('userName');
+
+            // Messages
+            const loginErrorMessage = document.getElementById('loginErrorMessage');
+            const signupErrorMessage = document.getElementById('signupErrorMessage');
+            const signupSuccessMessage = document.getElementById('signupSuccessMessage');
+
+            // API URLs
+            const API_URL_LOGIN = './login.php';
+            const API_URL_SIGNUP = './signup.php';
+            const API_URL_AUTH = './api.php';
+            
+            let currentView = null;
+
+            // --- UI Helper Functions ---
+            function showSpinner(button) {
+                button.querySelector('.button-text').classList.add('hidden');
+                button.querySelector('.button-spinner').classList.remove('hidden');
+                button.disabled = true;
+            }
+
+            function hideSpinner(button) {
+                button.querySelector('.button-text').classList.remove('hidden');
+                button.querySelector('.button-spinner').classList.add('hidden');
+                button.disabled = false;
+            }
+            
+            function switchView(view) {
+                const oldView = currentView; // Capture the current view to hide it
+
+                if (oldView) {
+                    oldView.classList.remove('active');
+                    // After the transition, hide the old view
+                    setTimeout(() => {
+                        oldView.classList.add('hidden');
+                    }, 500); 
+                }
+
+                if (view) {
+                    view.classList.remove('hidden');
+                    // Use a short timeout to allow the browser to render the element before starting the transition
+                    setTimeout(() => {
+                        view.classList.add('active');
+                    }, 50); 
+                }
+                
+                currentView = view; // Update the current view
+            }
+
+
+            function showDashboard(fullName) {
+                userNameSpan.textContent = fullName;
+                // Hide both auth forms before showing the dashboard
+                loginSection.classList.add('hidden', 'active');
+                signupSection.classList.add('hidden', 'active');
+                currentView = null;
+                dashboardSection.classList.remove('hidden');
+            }
+
+            function showAuthForms() {
+                dashboardSection.classList.add('hidden');
+                switchView(loginSection); // Default to login view
+            }
+            
+            function displayMessage(element, message, isError = true) {
+                element.textContent = message;
+                element.classList.remove('hidden');
+                 // Automatically hide after 5 seconds
+                setTimeout(() => {
+                    element.classList.add('hidden');
+                }, 5000);
+            }
+
+            function hideMessages() {
+                loginErrorMessage.classList.add('hidden');
+                signupErrorMessage.classList.add('hidden');
+                signupSuccessMessage.classList.add('hidden');
+            }
+
+            // --- API Call Functions ---
+            async function checkAuth() {
+                try {
+                    const response = await fetch(`${API_URL_AUTH}?action=check_auth`);
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    const data = await response.json();
+                    if (data.status === 'authorized') {
+                        showDashboard(data.fullName);
+                    } else {
+                        showAuthForms();
+                    }
+                } catch (error) {
+                    console.error('Auth Check Error:', error);
+                    showAuthForms();
+                }
+            }
+
+            async function handleLogin(event) {
+                event.preventDefault();
+                hideMessages();
+                const loginButton = document.getElementById('loginButton');
+                showSpinner(loginButton);
+
+                const formData = new FormData(loginForm);
+                try {
+                    const response = await fetch(API_URL_LOGIN, {
+                        method: 'POST',
+                        body: JSON.stringify(Object.fromEntries(formData)),
+                    });
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        showDashboard(result.fullName);
+                    } else {
+                        displayMessage(loginErrorMessage, result.message);
+                    }
+                } catch (error) {
+                    displayMessage(loginErrorMessage, 'Could not connect to server.');
+                } finally {
+                    hideSpinner(loginButton);
+                }
+            }
+            
+            async function handleSignUp(event) {
+                event.preventDefault();
+                hideMessages();
+                const signupButton = document.getElementById('signupButton');
+                showSpinner(signupButton);
+
+                const formData = new FormData(signupForm);
+                try {
+                    const response = await fetch(API_URL_SIGNUP, {
+                        method: 'POST',
+                        body: JSON.stringify(Object.fromEntries(formData)),
+                    });
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        signupForm.reset();
+                        displayMessage(signupSuccessMessage, result.message, false);
+                         setTimeout(() => switchView(loginSection), 2000);
+                    } else {
+                        displayMessage(signupErrorMessage, result.message);
+                    }
+                } catch (error) {
+                    displayMessage(signupErrorMessage, 'Could not connect to server.');
+                } finally {
+                    hideSpinner(signupButton);
+                }
+            }
+
+            async function handleLogout() {
+                try {
+                    const response = await fetch(`${API_URL_AUTH}?action=logout`);
+                    const result = await response.json();
+                    if (result.status === 'logged_out') {
+                        showAuthForms();
+                    }
+                } catch (error) {
+                    console.error('Logout Error:', error);
+                    showAuthForms();
+                }
+            }
+
+            // --- Event Listeners ---
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignUp);
+            logoutButton.addEventListener('click', handleLogout);
+            showSignUpLink.addEventListener('click', (e) => { e.preventDefault(); switchView(signupSection); });
+            showLoginLink.addEventListener('click', (e) => { e.preventDefault(); switchView(loginSection); });
+
+            // --- Initial Check ---
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
+
